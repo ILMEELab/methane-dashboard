@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alberta Land Use Map</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/openseadragon/4.1.0/openseadragon.min.js"></script>
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+        }
+
+        .header {
+            height: 60px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: bold;
+            color: #2c3e50;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        #viewer {
+            width: 100%;
+            height: calc(100vh - 60px);
+            background: #eef2f7;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        Alberta Land Use
+    </div>
+
+    <div id="viewer"></div>
+
+    <script>
+        OpenSeadragon({
+            id: "viewer",
+            prefixUrl: "https://cdnjs.cloudflare.com/ajax/libs/openseadragon/4.1.0/images/",
+
+            tileSources: {
+                type: 'image',
+                url: 'AB_landuse.png'
+            },
+
+            showNavigator: true,
+            showZoomControl: true,
+            showHomeControl: true,
+            showFullPageControl: false,
+            showRotationControl: false,
+
+            defaultZoomLevel: 0,
+            homeFillsViewer: false,
+            minZoomLevel: 0.1,
+            maxZoomLevel: 10,
+
+            visibilityRatio: 1,
+            constrainDuringPan: true
+        });
+    </script>
+
+</body>
+</html>
