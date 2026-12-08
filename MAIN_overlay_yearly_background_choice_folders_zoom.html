@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced AI-Driven Methane Monitoring Dashboard</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8f9fa;
+    }
+
+    h1, h2, h3 {
+      color: #2c3e50;
+      margin-top: 30px;
+    }
+
+    iframe {
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      background: white;
+    }
+
+    section {
+      padding-bottom: 50px;
+    }
+
+    p {
+      margin-top: 10px;
+      font-size: 1.1rem;
+    }
+
+    .standard-frame {
+      height: 600px;
+      margin-top: 20px;
+    }
+
+    .viewer-title {
+      margin-bottom: 15px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .overlay-panel {
+      background: white;
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      margin-top: 25px;
+    }
+
+    .overlay-controls {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(180px, 1fr));
+      gap: 15px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    .layer-toggles {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .opacity-controls {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .map-overlay-container {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
+      min-height: 500px;
+      background: #e9ecef;
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+
+
+    .zoom-controls {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+      align-items: end;
+    }
+
+    .zoom-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .map-overlay-container {
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .map-overlay-container.dragging {
+      cursor: grabbing;
+    }
+
+    .map-transformer {
+      position: absolute;
+      inset: 0;
+      transform-origin: center center;
+      will-change: transform;
+    }
+
+    .map-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    #landuse-layer {
+      z-index: 1;
+    }
+
+    #methane-layer {
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .map-empty-message {
+      position: absolute;
+      z-index: 3;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      color: #6c757d;
+      background: rgba(255,255,255,0.75);
+    }
+
+
+    @media (max-width: 1100px) {
+      .overlay-controls {
+        grid-template-columns: repeat(2, minmax(180px, 1fr));
+      }
+
+      .opacity-controls,
+      .zoom-controls {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .overlay-controls {
+        grid-template-columns: 1fr;
+      }
+
+      .map-overlay-container {
+        min-height: 360px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header class="text-center my-5">
+    <h1>Advanced AI-Driven Methane Monitoring Dashboard</h1>
+    <p>
+      An interactive visualization platform showcasing our research on methane emission detection,
+      quantification, and localization across Canada.
+    </p>
+  </header>
+
+  <!-- DATA DOWNLOAD -->
+  <section id="collected-data">
+    <h2>Collected and Fused Data (Download)</h2>
+
+    <p>
+      This AI system utilizes Sentinel-5P, ERA5 climate reanalysis, OpenStreetMap,
+      and Google Earth Engine resources.
+    </p>
+
+    <a href="https://drive.google.com/drive/folders/1CMcIqjwzZVvvTshjKCr2s-yly14iAQFe"
+       target="_blank"
+       class="btn btn-primary">
+      Download Data
+    </a>
+  </section>
+
+  <!-- FRAMEWORK -->
+  <section id="fusion-framework">
+    <h2>Hybrid Fusion Framework Overview</h2>
+    <iframe class="standard-frame" src="Hybrid_Multi_Source_Fusion_Framework.html"></iframe>
+  </section>
+
+  <!-- DATA COLLECTION -->
+  <section id="data-collection">
+    <h2>Methane Data Collection Sources</h2>
+    <iframe class="standard-frame" src="Methane_Emission_Data_Collection.html"></iframe>
+  </section>
+
+  <!-- EXISTING DASHBOARD -->
+  <section id="widget-selector">
+    <h2>Select a Dashboard Widget</h2>
+
+    <select class="form-select" onchange="loadWidget(this.value)">
+      <option value="">-- Choose a visualization --</option>
+      <option value="dash_detection.html">Methane Detection (Anomalies)</option>
+      <option value="dash2.html">Methane Distribution</option>
+      <option value="dash_geo3.html">Geospatial Detection</option>
+      <option value="High_Methane_Map.html">Methane Hotspots</option>
+      <option value="yearly_Mean_Methane_Concentration_from_2020_to_2024.html">Monthly Trends</option>
+      <option value="monthly_methane_chart.html">Yearly Means</option>
+      <option value="Pre3.html">Future Forecast (Monthly)</option>
+      <option value="pre4.html">Future Forecast (Yearly)</option>
+      <option value="Live_Visualization_of_Methane_Emission_Trends.html">Live Emission Trends</option>
+      <option value="methane_heatma_April.html">Methane Heatmap</option>
+      <option value="methane_hotspot_clusters.html">Hotspot Clustering</option>
+    </select>
+  </section>
+
+  <section id="widget-viewer">
+    <iframe id="dashboard-frame" class="standard-frame" style="display:none;"></iframe>
+  </section>
+
+  <!-- PROVINCE / YEAR OVERLAY VIEWER -->
+  <section id="province-dashboard-selector">
+    <h2>Province Land Use and Methane Overlay</h2>
+
+    <div class="overlay-panel">
+      <div class="overlay-controls">
+        <div>
+          <label for="province-select" class="form-label">Province / territory</label>
+          <select id="province-select" class="form-select">
+            <option value="">-- Choose a province --</option>
+            <option value="AB">Alberta</option>
+            <option value="BC">British Columbia</option>
+            <option value="MB">Manitoba</option>
+            <option value="NB">New Brunswick</option>
+            <option value="NL">Newfoundland and Labrador</option>
+            <option value="NS">Nova Scotia</option>
+            <option value="ON">Ontario</option>
+            <option value="PEI">Prince Edward Island</option>
+            <option value="QC">Quebec</option>
+            <option value="SK">Saskatchewan</option>
+            <option value="NT">Northwest Territories</option>
+            <option value="NV">Nunavut</option>
+            <option value="YK">Yukon</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="year-select" class="form-label">Methane year</label>
+          <select id="year-select" class="form-select">
+            <option value="2020">2020</option>
+            <option value="2021">2021</option>
+            <option value="2022">2022</option>
+            <option value="2023">2023</option>
+            <option value="2024" selected>2024</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="background-mode-select" class="form-label">Background method</label>
+          <select id="background-mode-select" class="form-select">
+            <option value="fixed" selected>Fixed background</option>
+            <option value="yearly">Yearly background</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="layer-toggles">
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" id="toggle-landuse" checked>
+          <label class="form-check-label" for="toggle-landuse">Show land use</label>
+        </div>
+
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" id="toggle-methane" checked>
+          <label class="form-check-label" for="toggle-methane">Show methane heat map</label>
+        </div>
+      </div>
+
+      <div class="opacity-controls">
+        <div>
+          <label for="landuse-opacity" class="form-label">
+            Land-use opacity: <span id="landuse-opacity-value">100%</span>
+          </label>
+          <input type="range" class="form-range" id="landuse-opacity" min="0" max="100" value="100">
+        </div>
+
+        <div>
+          <label for="methane-opacity" class="form-label">
+            Methane opacity: <span id="methane-opacity-value">70%</span>
+          </label>
+          <input type="range" class="form-range" id="methane-opacity" min="0" max="100" value="70">
+        </div>
+      </div>
+
+      <div class="zoom-controls">
+        <div>
+          <label for="zoom-slider" class="form-label">
+            Map zoom: <span id="zoom-value">100%</span>
+          </label>
+          <input type="range" class="form-range" id="zoom-slider" min="25" max="400" value="100" step="5">
+        </div>
+
+        <div class="zoom-buttons">
+          <button type="button" class="btn btn-outline-secondary btn-sm" id="zoom-out-button">−</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm" id="zoom-in-button">+</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm" id="reset-view-button">Reset view</button>
+        </div>
+      </div>
+
+      <div class="map-overlay-container" id="map-container" aria-label="Pan and zoom map overlay">
+        <div id="map-transformer" class="map-transformer">
+          <img id="landuse-layer" class="map-layer" alt="Land-use map layer">
+          <img id="methane-layer" class="map-layer" alt="Yearly methane heat map layer">
+        </div>
+        <div id="map-empty-message" class="map-empty-message">
+          Select a province or territory to load the overlay.
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  function loadWidget(fileName) {
+      const frame = document.getElementById("dashboard-frame");
+
+      if (!fileName) {
+          frame.style.display = "none";
+          frame.src = "";
+          return;
+      }
+
+      frame.style.display = "block";
+      frame.src = fileName;
+  }
+
+  // ============================================================
+  // Overlay file naming settings
+  // Current expected paths:
+  //   land_use_images/NL_landuse.png
+  //   methane_yearly_maps/methane_newfoundland_and_labrador_2021.png
+  //   methane_fixedbackground_maps/methane_newfoundland_and_labrador_2021_provincial_background.png
+  // ============================================================
+
+  function getLandUsePath(provinceCode) {
+      return "land_use_images/" + provinceCode + "_landuse.png";
+  }
+
+  const methaneFileNames = {
+      AB: "alberta",
+      BC: "british_columbia",
+      MB: "manitoba",
+      NB: "new_brunswick",
+      NL: "newfoundland_and_labrador",
+      NS: "nova_scotia",
+      ON: "ontario",
+      PEI: "prince_edward_island",
+      QC: "quebec",
+      SK: "saskatchewan",
+      NT: "northwest_territories",
+      NV: "nunavut",
+      YK: "yukon"
+  };
+
+  function getMethanePath(provinceCode, year, backgroundMode) {
+      const baseName = "methane_" + methaneFileNames[provinceCode] + "_" + year;
+
+      if (backgroundMode === "yearly") {
+          return "methane_yearly_maps/" + baseName + ".png";
+      }
+
+      return "methane_fixedbackground_maps/" + baseName + "_provincial_background.png";
+  }
+
+  const provinceSelect = document.getElementById("province-select");
+  const yearSelect = document.getElementById("year-select");
+  const backgroundModeSelect = document.getElementById("background-mode-select");
+
+  const landuseLayer = document.getElementById("landuse-layer");
+  const methaneLayer = document.getElementById("methane-layer");
+
+  const toggleLanduse = document.getElementById("toggle-landuse");
+  const toggleMethane = document.getElementById("toggle-methane");
+
+  const landuseOpacity = document.getElementById("landuse-opacity");
+  const methaneOpacity = document.getElementById("methane-opacity");
+
+  const landuseOpacityValue = document.getElementById("landuse-opacity-value");
+  const methaneOpacityValue = document.getElementById("methane-opacity-value");
+
+  const emptyMessage = document.getElementById("map-empty-message");
+
+  const mapContainer = document.getElementById("map-container");
+  const mapTransformer = document.getElementById("map-transformer");
+  const zoomSlider = document.getElementById("zoom-slider");
+  const zoomValue = document.getElementById("zoom-value");
+  const zoomInButton = document.getElementById("zoom-in-button");
+  const zoomOutButton = document.getElementById("zoom-out-button");
+  const resetViewButton = document.getElementById("reset-view-button");
+
+  let zoomScale = 1;
+  let panX = 0;
+  let panY = 0;
+  let isDragging = false;
+  let dragStartX = 0;
+  let dragStartY = 0;
+  let startPanX = 0;
+  let startPanY = 0;
+
+  function applyMapTransform() {
+      mapTransformer.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomScale})`;
+      zoomSlider.value = Math.round(zoomScale * 100);
+      zoomValue.textContent = Math.round(zoomScale * 100) + "%";
+  }
+
+  function setZoomFromPercent(percent) {
+      zoomScale = Math.min(4, Math.max(0.25, percent / 100));
+      applyMapTransform();
+  }
+
+  function resetMapView() {
+      zoomScale = 1;
+      panX = 0;
+      panY = 0;
+      applyMapTransform();
+  }
+
+  function updateLayerVisibility() {
+      landuseLayer.style.display = toggleLanduse.checked ? "block" : "none";
+      methaneLayer.style.display = toggleMethane.checked ? "block" : "none";
+
+      landuseLayer.style.opacity = landuseOpacity.value / 100;
+      methaneLayer.style.opacity = methaneOpacity.value / 100;
+
+      landuseOpacityValue.textContent = landuseOpacity.value + "%";
+      methaneOpacityValue.textContent = methaneOpacity.value + "%";
+  }
+
+  function updateOverlay() {
+      const province = provinceSelect.value;
+      const year = yearSelect.value;
+      const backgroundMode = backgroundModeSelect.value;
+
+      if (!province) {
+          landuseLayer.removeAttribute("src");
+          methaneLayer.removeAttribute("src");
+          emptyMessage.style.display = "flex";
+          emptyMessage.textContent = "Select a province or territory to load the overlay.";
+          return;
+      }
+
+      const landuseSrc = getLandUsePath(province);
+      const methaneSrc = getMethanePath(province, year, backgroundMode);
+
+      landuseLayer.src = landuseSrc;
+      methaneLayer.src = methaneSrc;
+
+
+      emptyMessage.style.display = "none";
+      resetMapView();
+      updateLayerVisibility();
+  }
+
+  landuseLayer.addEventListener("error", function () {
+      emptyMessage.style.display = "flex";
+      emptyMessage.textContent = "Could not load the land-use image. Check the land_use_images folder and filename.";
+  });
+
+  methaneLayer.addEventListener("error", function () {
+      emptyMessage.style.display = "flex";
+      emptyMessage.textContent = "Could not load the methane image for this province/year/background mode. Check that the methane PNG is in the same folder as this HTML file and that the filename matches the expected pattern.";
+  });
+
+  provinceSelect.addEventListener("change", updateOverlay);
+  yearSelect.addEventListener("change", updateOverlay);
+  backgroundModeSelect.addEventListener("change", updateOverlay);
+
+  toggleLanduse.addEventListener("change", updateLayerVisibility);
+  toggleMethane.addEventListener("change", updateLayerVisibility);
+
+  landuseOpacity.addEventListener("input", updateLayerVisibility);
+  methaneOpacity.addEventListener("input", updateLayerVisibility);
+
+  zoomSlider.addEventListener("input", function () {
+      setZoomFromPercent(Number(zoomSlider.value));
+  });
+
+  zoomInButton.addEventListener("click", function () {
+      setZoomFromPercent(Math.round(zoomScale * 100) + 25);
+  });
+
+  zoomOutButton.addEventListener("click", function () {
+      setZoomFromPercent(Math.round(zoomScale * 100) - 25);
+  });
+
+  resetViewButton.addEventListener("click", resetMapView);
+
+  mapContainer.addEventListener("pointerdown", function (event) {
+      if (!provinceSelect.value) {
+          return;
+      }
+
+      isDragging = true;
+      dragStartX = event.clientX;
+      dragStartY = event.clientY;
+      startPanX = panX;
+      startPanY = panY;
+      mapContainer.classList.add("dragging");
+      mapContainer.setPointerCapture(event.pointerId);
+  });
+
+  mapContainer.addEventListener("pointermove", function (event) {
+      if (!isDragging) {
+          return;
+      }
+
+      panX = startPanX + event.clientX - dragStartX;
+      panY = startPanY + event.clientY - dragStartY;
+      applyMapTransform();
+  });
+
+  function stopDragging(event) {
+      if (!isDragging) {
+          return;
+      }
+
+      isDragging = false;
+      mapContainer.classList.remove("dragging");
+
+      try {
+          mapContainer.releasePointerCapture(event.pointerId);
+      } catch (error) {
+          // Safe to ignore if the pointer capture was already released.
+      }
+  }
+
+  mapContainer.addEventListener("pointerup", stopDragging);
+  mapContainer.addEventListener("pointercancel", stopDragging);
+  mapContainer.addEventListener("pointerleave", stopDragging);
+
+  mapContainer.addEventListener("wheel", function (event) {
+      if (!provinceSelect.value) {
+          return;
+      }
+
+      event.preventDefault();
+      const direction = event.deltaY < 0 ? 1 : -1;
+      setZoomFromPercent(Math.round(zoomScale * 100) + direction * 10);
+  }, { passive: false });
+
+
+  updateLayerVisibility();
+  applyMapTransform();
+</script>
+
+</body>
+</html>
