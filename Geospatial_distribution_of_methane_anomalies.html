@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Methane Concentration Distribution</title>
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+  <style>
+    body {
+      background-color: #f5f5f5;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+    #histogram {
+      width: 100%;
+      max-width: 1100px;
+      margin: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Methane Concentration Distribution by Anomaly Label</h1>
+  <div id="histogram"></div>
+
+  <script>
+    // Sample simulated data, replace with real distributions
+    function normalDist(mean, std, count) {
+      const data = [];
+      for (let i = 0; i < count; i++) {
+        let u = Math.random(), v = Math.random();
+        let z = Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+        data.push(mean + std * z);
+      }
+      return data;
+    }
+
+    const normalData = normalDist(1800, 15, 2000);
+    const moderateData = normalDist(1875, 10, 8000);
+    const highAnomalyData = normalDist(1905, 8, 400);
+
+    const traceNormal = {
+      x: normalData,
+      type: 'histogram',
+      name: 'Normal',
+      marker: { color: 'blue' },
+      opacity: 0.6,
+      histnorm: 'count'
+    };
+
+    const traceModerate = {
+      x: moderateData,
+      type: 'histogram',
+      name: 'Moderate',
+      marker: { color: 'orange' },
+      opacity: 0.6,
+      histnorm: 'count'
+    };
+
+    const traceHigh = {
+      x: highAnomalyData,
+      type: 'histogram',
+      name: 'High Anomaly',
+      marker: { color: 'red' },
+      opacity: 0.6,
+      histnorm: 'count'
+    };
+
+    const layout = {
+      barmode: 'overlay',
+      xaxis: { title: 'Methane Concentration' },
+      yaxis: { title: 'Frequency' },
+      legend: { orientation: "v", x: 1, y: 1 },
+      margin: { t: 50 }
+    };
+
+    Plotly.newPlot('histogram', [traceNormal, traceModerate, traceHigh], layout);
+  </script>
+
+</body>
+</html>
