@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Realistic Methane Emission Forecast (2025-2027)</title>
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+  <style>
+    body {
+      background-color: #ffffff;
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    #monthlyForecast, #yearlyForecast {
+      width: 90%;
+      max-width: 1000px;
+      margin: 40px auto;
+    }
+    h1, h2 {
+      color: #2c3e50;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Future Methane Emission Forecast </h1>
+
+  <h2>Monthly Methane Concentration Forecast</h2>
+  <div id="monthlyForecast"></div>
+
+  <script>
+    const monthlyData = [
+      {
+        x: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        y: [1886.49, 1894.44, 1904.25, 1910.14, 1903.31, 1897.96, 1895.40, 1884.49, 1874.82, 1876.64, 1887.17, 1893.77],
+        name: '2025',
+        type: 'scatter',
+        mode: 'lines+markers',
+        marker: { color: '#3498db' },
+        line: { color: '#3498db', width: 3 }
+      },
+      {
+        x: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        y: [1896.65, 1899.68, 1907.38, 1915.58, 1912.05, 1909.09, 1897.51, 1887.46, 1891.17, 1884.13, 1888.69, 1891.57],
+        name: '2026',
+        type: 'scatter',
+        mode: 'lines+markers',
+        marker: { color: '#e67e22' },
+        line: { color: '#e67e22', width: 3 }
+      },
+      {
+        x: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        y: [1903.99, 1914.60, 1919.12, 1927.43, 1924.19, 1921.81, 1919.77, 1908.13, 1896.80, 1892.11, 1901.02, 1902.34],
+        name: '2027',
+        type: 'scatter',
+        mode: 'lines+markers',
+        marker: { color: '#2ecc71' },
+        line: { color: '#2ecc71', width: 3 }
+      }
+    ];
+
+    const monthlyLayout = {
+      title: {
+        text: 'Realistic Forecasted Monthly Mean Methane Concentration (ppb)',
+        font: { size: 24 }
+      },
+      xaxis: { title: 'Month', titlefont: { size: 18 } },
+      yaxis: { title: 'Methane Concentration (ppb)', titlefont: { size: 18 } },
+      legend: { title: { text: 'Year' }, font: { size: 14 } },
+      margin: { t: 80 }
+    };
+
+    Plotly.newPlot('monthlyForecast', monthlyData, monthlyLayout);
+  </script>
+
+</body>
+</html>
