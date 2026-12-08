@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Methane Concentration Dashboard</title>
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+  <style>
+    body {
+      background-color: #f4f4f4;
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    #chart {
+      width: 90%;
+      max-width: 1000px;
+      margin: auto;
+    }
+    h1 {
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Monthly Mean Methane Concentration by Year</h1>
+  <div id="chart"></div>
+
+  <script>
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    const data = [
+      {
+        x: months,
+        y: [1848, 1848, 1847, 1839, 1833, 1828, 1832, 1839, 1840, 1840, 1851, 1847],
+        name: '2020',
+        type: 'scatter',
+        mode: 'lines+markers'
+      },
+      {
+        x: months,
+        y: [1855, 1850, 1849, 1848, 1846, 1841, 1837, 1849, 1858, 1865, 1878, 1890],
+        name: '2021',
+        type: 'scatter',
+        mode: 'lines+markers'
+      },
+      {
+        x: months,
+        y: [1880, 1880, 1859, 1855, 1849, 1850, 1854, 1867, 1870, 1884, 1900, 1903],
+        name: '2022',
+        type: 'scatter',
+        mode: 'lines+markers'
+      },
+      {
+        x: months,
+        y: [1902, 1880, 1869, 1858, 1862, 1861, 1859, 1869, 1874, 1878, 1897, 1894],
+        name: '2023',
+        type: 'scatter',
+        mode: 'lines+markers'
+      },
+      {
+        x: months,
+        y: [1888, 1875, 1868, 1866, 1864, 1865, 1869, 1877, 1883, 1900, 1906, 1914],
+        name: '2024',
+        type: 'scatter',
+        mode: 'lines+markers'
+      }
+    ];
+
+    const layout = {
+      title: 'Monthly Mean Methane Concentration (ppb)',
+      xaxis: { title: 'Month' },
+      yaxis: { title: 'Mean Methane Concentration (ppb)' },
+      legend: { title: { text: 'Year' } },
+      margin: { t: 60 }
+    };
+
+    Plotly.newPlot('chart', data, layout);
+  </script>
+
+</body>
+</html>
