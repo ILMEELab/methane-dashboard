@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced AI-Driven Methane Monitoring Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { font-family: 'Arial', sans-serif; background-color: #f8f9fa; }
+    h1, h2, h3 { color: #2c3e50; margin-top: 30px; }
+    iframe { width: 100%; height: 600px; border: 1px solid #ccc; margin-top: 20px; border-radius: 8px; }
+    section { padding-bottom: 60px; }
+    p { margin-top: 10px; font-size: 1.1rem; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <header class="text-center my-5">
+    <h1>Advanced AI-Driven Methane Monitoring Dashboard</h1>
+    <p>An interactive visualization platform showcasing our research on methane emission detection, quantification, and localization across Canada. This dashboard leverages multi-source data fusion, satellite observations, climate reanalysis, and geospatial intelligence to provide actionable insights into methane dynamics for environmental monitoring and policy development.</p>
+  </header>
+
+  <section id="collected-data">
+    <h2>Collected and Fused Data (Download)</h2>
+    <p>This AI system utilizes a multi-source dataset, combining Sentinel-5P satellite observations, ERA5 climate reanalysis data, OpenStreetMap (OSM) geospatial information, and resources from Google Earth Engine (GEE). All datasets are openly accessible for non-commercial use and may be copied, used, and redistributed, provided that proper credit is given to the original data providers and authors.</p>
+    <a href="https://drive.google.com/drive/folders/1CMcIqjwzZVvvTshjKCr2s-yly14iAQFe" target="_blank" class="btn btn-primary">Download Data</a>
+  </section>
+
+  <section id="fusion-framework">
+    <h2>Hybrid Fusion Framework Overview</h2>
+    <p>Diagram of our multi-source fusion architecture integrating satellite, climate, and industrial datasets.</p>
+    <h3>Hybrid Multi-Source Fusion Framework Visualization</h3>
+    <iframe src="Hybrid_Multi_Source_Fusion_Framework.html"></iframe>
+  </section>
+
+    <section id="data-collection">
+    <h2>Methane Data Collection Sources</h2>
+    <p>Overview of the diverse data inputs used for methane anomaly detection and prediction.</p>
+    <h3>Sources for Methane Data Collection and Integration</h3>
+    <iframe src="Methane_Emission_Data_Collection.html"></iframe>
+  </section>
+
+             
+<section id="widget-selector">
+  <h2>Select a Dashboard Widget</h2>
+
+  <select class="form-select" onchange="loadWidget(this.value)">
+    <option value="">-- Choose a visualization --</option>
+
+
+
+    <option value="dash_detection.html">
+      Methane Detection (Anomalies)
+    </option>
+
+    <option value="dash2.html">
+      Methane Distribution
+    </option>
+
+    <option value="dash_geo3.html">
+      Geospatial Detection
+    </option>
+
+    <option value="High_Methane_Map.html">
+      Methane Hotspots
+    </option>
+
+    <option value="yearly_Mean_Methane_Concentration_from_2020_to_2024.html">
+      Monthly Trends (2020–2024)
+    </option>
+
+    <option value="monthly_methane_chart.html">
+      Yearly Means (2020–2024)
+    </option>
+
+    <option value="Pre3.html">
+      Future Forecast (Monthly)
+    </option>
+
+    <option value="pre4.html">
+      Future Forecast (Yearly)
+    </option>
+
+    <option value="Live_Visualization_of_Methane_Emission_Trends.html">
+      Live Emission Trends
+    </option>
+
+    <option value="methane_heatma_April.html">
+      Methane Heatmap
+    </option>
+
+    <option value="methane_hotspot_clusters.html">
+      Hotspot Clustering
+    </option>
+  </select>
+</section>
+
+
+<section id="widget-viewer">
+  <iframe id="dashboard-frame" style="display:none;"></iframe>
+</section>
+
+
+</div>
+
+
+<script>
+  function loadWidget(src) {
+    const frame = document.getElementById("dashboard-frame");
+
+    if (!src) {
+      frame.style.display = "none";
+      frame.src = "";
+      return;
+    }
+
+    frame.style.display = "block";
+    frame.src = src;
+  }
+</script>
+
+</body>
+</html>
