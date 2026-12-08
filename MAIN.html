@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced AI-Driven Methane Monitoring Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { font-family: 'Arial', sans-serif; background-color: #f8f9fa; }
+    h1, h2, h3 { color: #2c3e50; margin-top: 30px; }
+    iframe { width: 100%; height: 600px; border: 1px solid #ccc; margin-top: 20px; border-radius: 8px; }
+    section { padding-bottom: 60px; }
+    p { margin-top: 10px; font-size: 1.1rem; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <header class="text-center my-5">
+    <h1>Advanced AI-Driven Methane Monitoring Dashboard</h1>
+    <p>An interactive visualization platform showcasing our research on methane emission detection, quantification, and localization across Canada. This dashboard leverages multi-source data fusion, satellite observations, climate reanalysis, and geospatial intelligence to provide actionable insights into methane dynamics for environmental monitoring and policy development.</p>
+  </header>
+
+  <section id="collected-data">
+    <h2>Collected and Fused Data (Download)</h2>
+    <p>This AI system utilizes a multi-source dataset, combining Sentinel-5P satellite observations, ERA5 climate reanalysis data, OpenStreetMap (OSM) geospatial information, and resources from Google Earth Engine (GEE). All datasets are openly accessible for non-commercial use and may be copied, used, and redistributed, provided that proper credit is given to the original data providers and authors.</p>
+    <a href="https://drive.google.com/drive/folders/1CMcIqjwzZVvvTshjKCr2s-yly14iAQFe" target="_blank" class="btn btn-primary">Download Data</a>
+  </section>
+
+  <section id="fusion-framework">
+    <h2>Hybrid Fusion Framework Overview</h2>
+    <p>Diagram of our multi-source fusion architecture integrating satellite, climate, and industrial datasets.</p>
+    <h3>Hybrid Multi-Source Fusion Framework Visualization</h3>
+    <iframe src="Hybrid_Multi_Source_Fusion_Framework.html"></iframe>
+  </section>
+
+
+
+
+  <section id="data-collection">
+    <h2>Methane Data Collection Sources</h2>
+    <p>Overview of the diverse data inputs used for methane anomaly detection and prediction.</p>
+    <h3>Sources for Methane Data Collection and Integration</h3>
+    <iframe src="Methane_Emission_Data_Collection.html"></iframe>
+  </section>
+
+  <section id="detection">
+    <h2>Methane Emission Detection</h2>
+    <p>Detection identifies abnormal methane emission events by analyzing deviations from normal concentration levels.</p>
+    <h3>Abnormal Methane Emission Events Detection</h3>
+    <iframe src="dash_detection.html"></iframe>
+    <h3>Methane Concentration Distribution by Anomaly Level</h3>
+    <iframe src="dash2.html"></iframe>
+    <h3>Geospatial Multiclass Detection</h3>
+    <iframe src="dash_geo3.html"></iframe>
+  </section>
+
+  <section id="hotspot-detection">
+    <h2>Hotspot Detection</h2>
+    <p>An interactive map highlighting regions with significantly elevated methane concentrations, helping to identify critical emission hotspots for mitigation efforts.</p>
+    <h3>High-Intensity Methane Hotspot Map</h3>
+    <iframe src="High_Methane_Map.html"></iframe>
+  </section>
+
+  <section id="quantification">
+    <h2>Methane Emission Quantification</h2>
+    <p>In this dashboard, quantification refers to predicting the exact level of methane emissions (measured in parts per billion, ppb) across Canada by using AI models trained on multi-source data, including satellite observations, climate records, and geospatial features.</p>
+    <h3>Monthly Mean Methane Concentration Trends (2020–2024)</h3>
+    <iframe src="yearly_Mean_Methane_Concentration_from_2020_to_2024.html"></iframe>
+    <h3>Yearly Mean Methane Concentration (2020–2024)</h3>
+    <iframe src="monthly_methane_chart.html"></iframe>
+  </section>
+
+  <section id="future-forecast">
+    <h2>Future Methane Emission Forecast </h2>
+    <p>Building upon the historical trends observed from 2020 to 2024, the dashboard extends its predictive capability to forecast methane emission levels for the next three years (2025–2027). The forecasting model utilizes deep learning architectures (CNN-LSTM and CNN-GRU) trained on multi-source historical datasets to predict future methane concentrations under the assumption of stable meteorological and industrial conditions.</p>
+    <h3>Predicted Monthly Methane Concentration </h3>
+    <iframe src="Pre3.html"></iframe>
+    <h3>Forecasted Yearly Mean Methane Concentration </h3>
+    <iframe src="pre4.html"></iframe>
+  </section>
+
+  <section id="localization">
+    <h2>Methane Emission Localization</h2>
+    <p>Localization pinpoints the likely sources of detected methane emissions by analyzing spatial and environmental patterns.</p>
+    <h3>Live Visualization of Methane Emission Trends</h3>
+    <iframe src="Live_Visualization_of_Methane_Emission_Trends.html"></iframe>
+    <h3>Heatmap of Methane Emission Intensity</h3>
+    <iframe src="methane_heatma_April.html"></iframe>
+    <h3>Methane Hotspot Clustering Map</h3>
+    <iframe src="methane_hotspot_clusters.html"></iframe>
+  </section>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
