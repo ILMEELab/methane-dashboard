@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Realistic Yearly Methane Emission Forecast (2025-2027)</title>
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+  <style>
+    body {
+      background-color: #ffffff;
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    #yearlyForecast {
+      width: 90%;
+      max-width: 1000px;
+      margin: 40px auto;
+    }
+    h1 {
+      color: #2c3e50;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Future Yearly Methane Emission Forecast (2025–2027)</h1>
+
+  <div id="yearlyForecast"></div>
+
+  <script>
+    const yearlyData = {
+      x: [2025, 2026, 2027],
+      y: [1892.77, 1902.04, 1917.75],
+      type: 'scatter',
+      mode: 'lines+markers',
+      marker: { color: '#8e44ad', size: 10 },
+      line: { color: '#8e44ad', width: 4 },
+      name: 'Forecasted Yearly Mean CH₄'
+    };
+
+    const yearlyLayout = {
+      title: {
+        text: 'Forecasted Yearly Mean Methane Concentration (ppb)',
+        font: { size: 24 }
+      },
+      xaxis: { title: 'Year', titlefont: { size: 18 } },
+      yaxis: { title: 'Methane Concentration (ppb)', titlefont: { size: 18 } },
+      margin: { t: 80 }
+    };
+
+    Plotly.newPlot('yearlyForecast', [yearlyData], yearlyLayout);
+  </script>
+
+</body>
+</html>
