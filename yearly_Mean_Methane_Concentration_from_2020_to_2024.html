@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Yearly Mean Methane Concentration</title>
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 {
+      color: #333;
+    }
+    #yearlyChart {
+      width: 90%;
+      max-width: 800px;
+      margin: 40px auto;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Yearly Mean Methane Concentration</h1>
+  <div id="yearlyChart"></div>
+
+  <script>
+    const yearlyData = {
+      x: [2020, 2021, 2022, 2023, 2024],
+      y: [1839, 1850, 1863, 1869, 1874],
+      type: 'scatter',
+      mode: 'lines+markers',
+      marker: { color: 'crimson', size: 8 },
+      line: { color: 'crimson', width: 3 },
+      name: 'Mean CH₄'
+    };
+
+    const layout = {
+      title: 'Yearly Mean Methane Concentration (ppb)',
+      xaxis: { title: 'Year' },
+      yaxis: { title: 'Methane Concentration (ppb)' },
+      margin: { t: 60 }
+    };
+
+    Plotly.newPlot('yearlyChart', [yearlyData], layout);
+  </script>
+
+</body>
+</html>
